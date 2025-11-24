@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holes - Introduction Lesson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #d4a574 0%, #b08968 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .progress-bar {
+                display: none !important;
+            }
+            
+            .lesson-card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+                page-break-inside: avoid;
+                margin-bottom: 20px !important;
+            }
+            
+            .lesson-card::before {
+                background: #333 !important;
+            }
+            
+            .header {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .timeline {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            
+            .interactive-element {
+                background: #f0f0f0 !important;
+                color: black !important;
+                border: 1px solid #ccc !important;
+            }
+            
+            .answer {
+                display: block !important;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 40px 0;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease;
+            animation-fill-mode: both;
+        }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #87ceeb, #5f9ea0, #daa520);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: #654321;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #daa520, #cd853f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-section {
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-weight: bold;
+            color: #8b4513;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 10px;
+            background: #f5f5dc;
+            border-radius: 8px;
+            border-left: 4px solid #daa520;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            background: #eee8aa;
+            transform: translateX(5px);
+        }
+
+        .answer {
+            padding: 15px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border-left: 4px solid #5f9ea0;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes fadeInDown {
+            from { 
+                opacity: 0; 
+                transform: translateY(-30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .timeline h3 {
+            text-align: center;
+            color: #654321;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #faf0e6;
+            border-radius: 10px;
+            border-left: 5px solid #cd853f;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: #f5deb3;
+            transform: translateX(10px);
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #654321;
+            min-width: 100px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content {
+            margin-left: 20px;
+        }
+
+        .interactive-element {
+            background: linear-gradient(135deg, #87ceeb, #5f9ea0);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .interactive-element:hover {
+            background: linear-gradient(135deg, #5f9ea0, #4682b4);
+            transform: scale(1.02);
+        }
+
+        .image-links {
+            margin-top: 15px;
+            padding: 15px;
+            background: #ffefd5;
+            border-left: 4px solid #daa520;
+            border-radius: 5px;
+        }
+
+        .image-links a {
+            color: #8b4513;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .image-links a:hover {
+            color: #654321;
+            text-decoration: underline;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .character-card {
+            background: #faf0e6;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .character-card:hover {
+            border-color: #daa520;
+            background: #ffe4b5;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #654321;
+            margin-bottom: 5px;
+        }
+
+        .character-role {
+            font-size: 0.9rem;
+            color: #8b7355;
+        }
+
+        .symbolism-box {
+            background: #e6f3ff;
+            border: 2px solid #87ceeb;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .symbolism-box h4 {
+            color: #4682b4;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #87ceeb, #5f9ea0, #daa520);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Special styling for animation delays */
+        .lesson-card:nth-child(1) { animation-delay: 0.1s; }
+        .lesson-card:nth-child(2) { animation-delay: 0.2s; }
+        .lesson-card:nth-child(3) { animation-delay: 0.3s; }
+        .lesson-card:nth-child(4) { animation-delay: 0.4s; }
+        .lesson-card:nth-child(5) { animation-delay: 0.5s; }
+        .lesson-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>HOLES</h1>
+            <p>Introduction Lesson - Discovering Louis Sachar's Award-Winning Novel</p>
+        </div>
+
+        <div class="lesson-grid">
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">👤</div>
+                    Who is Louis Sachar?
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('author-answer')">
+                        Click to learn about the author →
+                    </div>
+                    <div class="answer" id="author-answer">
+                        <strong>Louis Sachar (born March 20, 1954)</strong><br><br>
+                        • Born in East Meadow, New York, moved to California at age 9<br>
+                        • Studied Economics at UC Berkeley, then law at Hastings College<br>
+                        • Started writing while working as a teacher's aide at Hillside Elementary<br>
+                        • Published "Holes" in 1998, winning both the Newbery Medal and National Book Award<br>
+                        • Known for clever plotting, humor, and unexpected connections<br>
+                        • Also wrote the "Wayside School" series and "There's a Boy in the Girls' Bathroom"<br>
+                        • Spent 18 months writing "Holes" - his most complex work<br><br>
+                        
+                        <div class="image-links">
+                            📸 <strong>Visual Resources:</strong><br>
+                            • <a href="https://www.penguinrandomhouse.com/authors/25454/louis-sachar/" target="_blank">Penguin Random House - Louis Sachar Bio</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">🏜️</div>
+                    Setting & Time Period
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('setting-answer')">
+                        Where and when does the story take place? →
+                    </div>
+                    <div class="answer" id="setting-answer">
+                        <strong>Camp Green Lake - A Juvenile Detention Center</strong><br><br>
+                        <strong>Present Day Setting:</strong><br>
+                        • Located in the Texas desert (though no longer a lake)<br>
+                        • A barren, scorching wasteland with no shade<br>
+                        • Temperatures reaching 95°F in the shade (if there was any)<br>
+                        • Home to dangerous creatures: rattlesnakes, scorpions, yellow-spotted lizards<br><br>
+                        
+                        <strong>Historical Settings (Flashbacks):</strong><br>
+                        • 110 years ago: Green Lake was a thriving town with the largest lake in Texas<br>
+                        • Late 1800s: Latvia (Elya Yelnats' story)<br><br>
+                        
+                        The story weaves between these time periods to reveal interconnected destinies.<br><br>
+                        
+                        <div class="image-links">
+                            📸 <strong>Visual Resources:</strong><br>
+                            • <a href="https://www.britannica.com/place/Chihuahuan-Desert" target="_blank">Britannica - Texas Desert Region</a><br>
+                            • <a href="https://www.britannica.com/place/Latvia/History" target="_blank">Latvia in the 1800s - Historical Context</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">👥</div>
+                    Main Characters
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('characters-answer')">
+                        Who are the key players? →
+                    </div>
+                    <div class="answer" id="characters-answer">
+                        <div class="character-grid">
+                            <div class="character-card">
+                                <div class="character-name">Stanley Yelnats IV</div>
+                                <div class="character-role">Protagonist, "Caveman"</div>
+                            </div>
+                            <div class="character-card">
+                                <div class="character-name">Hector Zeroni</div>
+                                <div class="character-role">"Zero", Stanley's Friend</div>
+                            </div>
+                            <div class="character-card">
+                                <div class="character-name">The Warden</div>
+                                <div class="character-role">Louise Walker, Camp Director</div>
+                            </div>
+                            <div class="character-card">
+                                <div class="character-name">Mr. Sir</div>
+                                <div class="character-role">Camp Counselor</div>
+                            </div>
+                            <div class="character-card">
+                                <div class="character-name">Katherine Barlow</div>
+                                <div class="character-role">Kissin' Kate (Historical)</div>
+                            </div>
+                            <div class="character-card">
+                                <div class="character-name">Sam</div>
+                                <div class="character-role">The Onion Man (Historical)</div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="image-links">
+                            📸 <strong>Visual Resources:</strong><br>
+                            • <a href="https://www.imdb.com/title/tt0311289/mediaviewer/" target="_blank">2003 Film Adaptation Character Photos</a><br>
+                            • <a href="https://www.gradesaver.com/holes/study-guide/character-list" target="_blank">GradeSaver Character Analysis with Descriptions</a><br>
+                            • <a href="https://www.sparknotes.com/lit/holes/characters/" target="_blank">SparkNotes Character Map & Relationships</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">🔍</div>
+                    Major Themes
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('themes-answer')">
+                        What are the big ideas in this novel? →
+                    </div>
+                    <div class="answer" id="themes-answer">
+                        <strong>Central Themes to Watch For:</strong><br><br>
+                        
+                        <strong>1. Fate vs. Free Will</strong><br>
+                        • The Yelnats family "curse" and breaking cycles<br>
+                        • How choices across generations affect the present<br><br>
+                        
+                        <strong>2. Justice and Injustice</strong><br>
+                        • The unfair juvenile justice system<br>
+                        • Historical injustices (racism, prejudice)<br>
+                        • Personal redemption and making things right<br><br>
+                        
+                        <strong>3. Friendship and Loyalty</strong><br>
+                        • Stanley and Zero's unlikely bond<br>
+                        • The power of human connection in harsh circumstances<br><br>
+                        
+                        <strong>4. The Power of History</strong><br>
+                        • How the past shapes the present<br>
+                        • Interconnected stories across time<br><br>
+                        
+                        <strong>5. Transformation and Growth</strong><br>
+                        • Physical and emotional changes<br>
+                        • From "Zero" to hero<br>
+                        • From cursed to blessed
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">✨</div>
+                    Symbols & Motifs
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('symbols-answer')">
+                        What symbols should I watch for? →
+                    </div>
+                    <div class="answer" id="symbols-answer">
+                        <div class="symbolism-box">
+                            <h4>🕳️ Holes</h4>
+                            • Physical holes the boys dig<br>
+                            • Metaphorical holes in lives and stories<br>
+                            • Empty spaces waiting to be filled
+                        </div>
+                        
+                        <div class="symbolism-box">
+                            <h4>🦎 Yellow-Spotted Lizards</h4>
+                            • Danger and death<br>
+                            • Nature's justice<br>
+                            • Protection for the innocent
+                        </div>
+                        
+                        <div class="symbolism-box">
+                            <h4>🧅 Onions</h4>
+                            • Healing and protection<br>
+                            • Sam's legacy<br>
+                            • Natural remedies vs. artificial punishment
+                        </div>
+                        
+                        <div class="symbolism-box">
+                            <h4>💧 Water</h4>
+                            • Life and death<br>
+                            • The absent lake<br>
+                            • Survival and hope
+                        </div>
+                        
+                        <div class="symbolism-box">
+                            <h4>👟 Sneakers</h4>
+                            • Fate and coincidence<br>
+                            • The catalyst for change<br>
+                            • Connection between characters
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <div class="card-title">
+                    <div class="card-icon">🏆</div>
+                    Why This Book Matters
+                </div>
+                <div class="question-section">
+                    <div class="question" onclick="toggleAnswer('importance-answer')">
+                        What makes "Holes" special? →
+                    </div>
+                    <div class="answer" id="importance-answer">
+                        <strong>Literary Achievement:</strong><br>
+                        • Winner of the 1999 Newbery Medal<br>
+                        • Winner of the National Book Award<br>
+                        • Named one of the best books of the 20th century for young adults<br><br>
+                        
+                        <strong>Unique Structure:</strong><br>
+                        • Masterful interweaving of three storylines<br>
+                        • Every detail matters - no "wasted" words<br>
+                        • Satisfying resolution where all pieces fit together<br><br>
+                        
+                        <strong>Universal Appeal:</strong><br>
+                        • Addresses serious themes through accessible storytelling<br>
+                        • Appeals to reluctant readers with short chapters<br>
+                        • Combines adventure, mystery, humor, and heart<br><br>
+                        
+                        <strong>Social Commentary:</strong><br>
+                        • Critiques the juvenile justice system<br>
+                        • Examines racism and its lasting effects<br>
+                        • Shows how kindness can transcend generations<br><br>
+                        
+                        <div class="image-links">
+                            📸 <strong>Awards & Recognition:</strong><br>
+                            • <a href="https://www.commonsensemedia.org/book-reviews/holes" target="_blank">Common Sense Media - Why This Book Matters</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h3>Three Interconnected Timelines</h3>
+            <div class="timeline-item">
+                <div class="timeline-year">1850s Latvia</div>
+                <div class="timeline-content">Elya Yelnats breaks a promise to Madame Zeroni, beginning the family "curse"</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">1888 Texas</div>
+                <div class="timeline-content">Green Lake is a thriving town; Katherine Barlow is the schoolteacher</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Early 1900s</div>
+                <div class="timeline-content">Sam is killed; Katherine becomes Kissin' Kate Barlow the outlaw</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">20 Years Later</div>
+                <div class="timeline-content">Kate returns to Green Lake and buries her treasure</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">Present Day</div>
+                <div class="timeline-content">Stanley Yelnats is sent to Camp Green Lake for a crime he didn't commit</div>
+            </div>
+        </div>
+
+        <div class="interactive-element" onclick="showReadyMessage()">
+            🚀 Ready to Start Digging into "Holes"!
+        </div>
+    </div>
+
+    <script>
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            
+            // Just toggle current answer without closing others
+            answer.classList.toggle('show');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalAnswers = document.querySelectorAll('.answer').length;
+            const shownAnswers = document.querySelectorAll('.answer.show').length;
+            const progress = (shownAnswers / totalAnswers) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showReadyMessage() {
+            const message = `
+🎓 Excellent! You've completed the introduction to "Holes"!
+
+Now you're equipped with essential background knowledge:
+
+✓ You know about Louis Sachar and his writing journey
+✓ You understand the unique triple-timeline structure
+✓ You've met the main characters across different eras
+✓ You recognize the major themes and symbols to watch for
+✓ You appreciate why this book won major literary awards
+
+As you read, remember:
+• Pay attention to connections between the three timelines
+• Notice how small details become important later
+• Watch for patterns and parallels between characters
+• Consider how the past influences the present
+• Look for moments where characters break their cycles
+
+"If only, if only," the woodpecker sighs...
+Your journey into this masterfully crafted story begins now!
+
+Remember: There is no lake at Camp Green Lake. But there's much more than meets the eye.
+            `;
+            
+            alert(message);
+        }
+
+        // Add smooth scrolling and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Character card interactions
+            document.querySelectorAll('.character-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const name = this.querySelector('.character-name').textContent;
+                    const role = this.querySelector('.character-role').textContent;
+                    alert(`${name}: ${role}\n\nYou'll discover more about this character as you read!`);
+                });
+            });
+
+            // Timeline item interactions
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.background = '#f0e68c';
+                    setTimeout(() => {
+                        this.style.background = '#faf0e6';
+                    }, 1000);
+                });
+            });
+
+            // Smooth scroll to answers when clicked
+            document.querySelectorAll('.question').forEach(question => {
+                question.addEventListener('click', function() {
+                    setTimeout(() => {
+                        this.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'nearest' 
+                        });
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
